@@ -1,0 +1,56 @@
+Problem Link:
+https://leetcode.com/problems/maximum-number-of-items-from-sale-i/?envType=daily-question&envId=2026-11-27
+
+Solution:
+class Solution {
+public:
+    int maximumSaleItems(vector<vector<int>>& items, int budget)
+    {
+        int n = items.size();
+        vector<int> freq(1501, 0);
+
+        int mn = INT_MAX;
+
+        for(auto &item : items)
+        {
+            freq[item[0]]++;
+            mn = min(mn, item[1]);
+        }
+
+        vector<int> dp(budget + 1, -1);
+        dp[0] = 0;
+
+        for(auto &item : items)
+        {
+            int factor = item[0];
+            int price = item[1];
+
+            int value = 0;
+
+            for(int j = factor; j <= 1500; j += factor)
+            {
+                value += freq[j];
+            }
+
+            for(int b = budget; b >= price; b--)
+            {
+                if(dp[b - price] != -1)
+                {
+                    dp[b] = max(dp[b], dp[b - price] + value);
+                }
+            }
+        }
+
+        int mx = 0;
+
+        for(int b = 0; b <= budget; b++)
+        {
+            if(dp[b] != -1)
+            {
+                mx = max(mx, dp[b] + (budget - b) / mn);
+            }
+        }
+
+        return mx;
+    }
+};
