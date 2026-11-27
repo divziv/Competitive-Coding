@@ -1,0 +1,45 @@
+Problem Link:
+https://codeforces.com/problemset/problem/1433/B
+
+Solution:
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    int t;
+    cin >> t;
+
+    while(t--)
+    {
+        int n;
+        cin >> n;
+
+        vector<int> a(n);
+        int f = -1, l = -1;
+
+        for(int i = 0; i < n; i++)
+        {
+            cin >> a[i];
+
+            if(a[i] == 1)
+            {
+                if(f == -1)
+                    f = i;
+                l = i;
+            }
+        }
+
+        int e = 0;
+
+        for(int i = f; i <= l; i++)
+        {
+            if(a[i] == 0)
+                e++;
+        }
+
+        cout << e << "\n";
+    }
+
+    return 0;
+}
