@@ -1,0 +1,57 @@
+Problem Link:
+https://codeforces.com/problemset/problem/893/C
+
+Solution:
+#include <bits/stdc++.h>
+using namespace std;
+
+const int M = 100005;
+vector<int> adj[M];
+long long cost[M];
+bool visited[M];
+
+long long dfs(int u)
+{
+    visited[u] = true;
+    long long m = cost[u];
+
+    for(int v : adj[u])
+    {
+        if(!visited[v])
+        {
+            m = min(m, dfs(v));
+        }
+    }
+    return m;
+}
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+
+    for(int i = 1; i <= n; ++i)
+    {
+        cin >> cost[i];
+    }
+
+    for(int i = 0; i < m; ++i)
+    {
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+
+    long long total = 0;
+
+    for(int i = 1; i <= n; ++i)
+    {
+        if(!visited[i])
+        {
+            total += dfs(i);
+        }
+    }
+
+    cout << total << "\n";
+    return 0;
+}
