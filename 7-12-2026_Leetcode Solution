@@ -1,0 +1,38 @@
+Problem Link:
+https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/?envType=daily-question&envId=2026-12-07
+
+Solution:
+class Solution {
+public:
+    int minimumBuckets(string hamsters) {
+        int n = hamsters.size();
+        int m = 0;
+
+        for(int i = 0; i < n; i++) 
+        {
+            if(hamsters[i] != 'H') 
+                continue;
+
+            if(i > 0 && hamsters[i - 1] == 'B') 
+            {
+                continue;
+            }
+
+            if(i + 1 < n && hamsters[i + 1] == '.') 
+            {
+                hamsters[i + 1] = 'B';
+                m++;
+            }
+            else if(i > 0 && hamsters[i - 1] == '.') 
+            {
+                hamsters[i - 1] = 'B';
+                m++;
+            }
+            else {
+                return -1;
+            }
+        }
+
+        return m;
+    }
+};
