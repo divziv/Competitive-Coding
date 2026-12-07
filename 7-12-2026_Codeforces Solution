@@ -1,0 +1,33 @@
+Problem Link:
+https://codeforces.com/problemset/problem/1883/A
+
+Solution:
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int t;
+    cin >> t;
+
+    while(t--) {
+        string pin;
+        cin >> pin;
+
+        int cur = 1, total = 0;
+
+        for(char c : pin) 
+        {
+            int target = c - '0';
+
+            if(target == 0) 
+                target = 10;
+
+            total += abs(target - cur) + 1;
+            cur = target;
+        }
+
+        cout << total << "\n";
+    }
+
+    return 0;
+}
