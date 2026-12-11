@@ -1,0 +1,53 @@
+Problem Link:
+https://leetcode.com/problems/subsequence-after-one-replacement/?envType=daily-question&envId=2026-12-11
+
+Solution:
+class Solution {
+public:
+    bool canMakeSubsequence(string s, string t) {
+        int n = s.size();
+        int m = t.size();
+
+        if(n > m) 
+            return false;
+
+        vector<int> pref(n, m);
+        vector<int> suff(n, -1);
+
+        int j = 0;
+        for(int i = 0; i < n && j < m; j++)
+        {
+            if(s[i] == t[j])
+            {
+                pref[i] = j;
+                i++;
+            }
+        }
+
+        if(pref[n - 1] < m) 
+            return true;
+
+        j = m - 1;
+        for(int i = n - 1; i >= 0 && j >= 0; j--)
+        {
+            if(s[i] == t[j])
+            {
+                suff[i] = j;
+                i--;
+            }
+        }
+
+        for(int i = 0; i < n; i++)
+        {
+            int l = (i == 0) ? -1 : pref[i - 1];
+            int r = (i == n - 1) ? m : suff[i + 1];
+
+            if(l < r && r - l > 1)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+};
