@@ -1,0 +1,26 @@
+Problem Link:
+https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/?envType=daily-question&envId=2026-12-12
+
+Solution:
+class Solution {
+public:
+    long long maxProduct(vector<int>& nums) {
+        long long a = 0, b = 0;
+        
+        for(int num : nums) 
+        {
+            long long v = abs((long long)num);
+            if(v > a) 
+            {
+                b = a;
+                a = v;
+            } 
+            else if(v > b) 
+            {
+                b = v;
+            }
+        }
+        
+        return 100000LL * a * b;
+    }
+};
