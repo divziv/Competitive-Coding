@@ -1,0 +1,57 @@
+Problem Link:
+https://leetcode.com/problems/count-fertile-pyramids-in-a-land/?envType=daily-question&envId=2026-12-14
+
+Solution:
+class Solution {
+public:
+    int countPyramids(vector<vector<int>>& grid)
+    {
+        int m = grid.size();
+        int n = grid[0].size();
+        int ans = 0;
+
+        auto count = [&](bool inverted)
+        {
+            vector<vector<int>> dp(m, vector<int>(n, 0));
+
+            for(int i = 0; i < m; i++)
+            {
+                int r = inverted ? m - 1 - i : i;
+
+                for(int j = 0; j < n; j++)
+                {
+                    if(grid[r][j] == 0)
+                        continue;
+
+                    dp[r][j] = 1;
+
+                    int nr = inverted ? r + 1 : r - 1;
+
+                    if(nr < 0 || nr >= m)
+                        continue;
+
+                    if(j == 0 || j == n - 1)
+                        continue;
+
+                    if(dp[nr][j] > 0 &&
+                       dp[nr][j - 1] > 0 &&
+                       dp[nr][j + 1] > 0)
+                    {
+                        dp[r][j] = 1 + min({
+                            dp[nr][j - 1],
+                            dp[nr][j],
+                            dp[nr][j + 1]
+                        });
+                    }
+
+                    ans += dp[r][j] - 1;
+                }
+            }
+        };
+
+        count(false);
+        count(true);
+
+        return ans;
+    }
+};
