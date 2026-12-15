@@ -1,0 +1,47 @@
+Problem Link:
+https://codeforces.com/problemset/problem/1612/C
+
+Solution:
+#include <bits/stdc++.h>
+using namespace std;
+
+long long func(long long m, long long k) {
+    if(m <= k) 
+    {
+        return m * (m + 1) / 2;
+    }
+    long long r = 2 * k - 1 - m;
+    return k * k - r * (r + 1) / 2;
+}
+
+int main() {
+    int t;
+    cin >> t;
+
+    while(t--) {
+        long long k, x;
+        cin >> k >> x;
+
+        long long l = 1, h = 2 * k - 1;
+        long long s = 2 * k - 1;
+
+        while(l <= h) 
+        {
+            long long m = l + (h - l) / 2;
+
+            if(func(m, k) >= x) 
+            {
+                s = m;
+                h = m - 1;
+            } 
+            else 
+            {
+                l = m + 1;
+            }
+        }
+
+        cout << s << "\n";
+    }
+
+    return 0;
+}
