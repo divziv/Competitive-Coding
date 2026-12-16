@@ -1,0 +1,50 @@
+Problem Link:
+https://codeforces.com/problemset/problem/2149/C
+
+Solution:
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    int t;
+    cin >> t;
+
+    while(t--)
+    {
+        int n, k;
+        cin >> n >> k;
+
+        vector<bool> f(k, false);
+        int c = 0;
+
+        for(int i = 0; i < n; i++)
+        {
+            int x;
+            cin >> x;
+
+            if(x == k)
+            {
+                c++;
+            }
+            else if(x < k)
+            {
+                f[x] = true;
+            }
+        }
+
+        int m = 0;
+
+        for(int i = 0; i < k; i++)
+        {
+            if(!f[i])
+            {
+                m++;
+            }
+        }
+
+        cout << max(m, c) << "\n";
+    }
+
+    return 0;
+}
