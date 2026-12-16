@@ -1,0 +1,40 @@
+Problem Link:
+https://leetcode.com/problems/longest-non-decreasing-subarray-after-replacing-at-most-one-element/?envType=daily-question&envId=2026-12-16
+
+Solution:
+class Solution {
+public:
+    int longestSubarray(vector<int>& nums) {
+        int n = nums.size();
+
+        vector<int> l(n, 1), r(n, 1);
+
+        for(int i = 1; i < n; i++)
+        {
+            if(nums[i] >= nums[i - 1])
+                l[i] = l[i - 1] + 1;
+        }
+
+        for(int i = n - 2; i >= 0; i--)
+        {
+            if(nums[i] <= nums[i + 1])
+                r[i] = r[i + 1] + 1;
+        }
+
+        int s = 1;
+
+        for(int i = 0; i < n; i++)
+        {
+            if(i > 0)
+                s = max(s, l[i - 1] + 1);
+
+            if(i < n - 1)
+                s = max(s, r[i + 1] + 1);
+
+            if(i > 0 && i < n - 1 && nums[i - 1] <= nums[i + 1])
+                s = max(s, l[i - 1] + 1 + r[i + 1]);
+        }
+
+        return s;
+    }
+};
