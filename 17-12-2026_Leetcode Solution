@@ -1,0 +1,74 @@
+Problem Link:
+https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/?envType=daily-question&envId=2026-12-17
+
+Solution:
+class Solution {
+public:
+    int longestArithmetic(vector<int>& nums) {
+        int n = nums.size();
+
+        vector<int> l(n, 1), r(n, 1);
+        vector<int> ld(n, 0), rd(n, 0);
+
+        int m = 2;
+
+        for(int i = 1; i < n; i++)
+        {
+            ld[i] = nums[i] - nums[i - 1];
+
+            if(i > 1 && ld[i] == ld[i - 1])
+            {
+                l[i] = l[i - 1] + 1;
+            }
+            else
+            {
+                l[i] = 2;
+            }
+
+            m = max(m, l[i]);
+        }
+
+        for(int i = n - 2; i >= 0; i--)
+        {
+            rd[i] = nums[i + 1] - nums[i];
+
+            if(i < n - 2 && rd[i] == rd[i + 1])
+            {
+                r[i] = r[i + 1] + 1;
+            }
+            else
+            {
+                r[i] = 2;
+            }
+        }
+
+        m = min(n, m + 1);
+
+        for(int i = 1; i < n - 1; i++)
+        {
+            int diff = nums[i + 1] - nums[i - 1];
+
+            if(diff % 2 != 0)
+                continue;
+
+            diff /= 2;
+
+            if(ld[i - 1] == diff)
+            {
+                m = max(m, l[i - 1] + 2);
+            }
+
+            if(rd[i + 1] == diff)
+            {
+                m = max(m, r[i + 1] + 2);
+            }
+
+            if(ld[i - 1] == diff && rd[i + 1] == diff)
+            {
+                m = max(m, l[i - 1] + r[i + 1] + 1);
+            }
+        }
+
+        return min(m, n);
+    }
+};
