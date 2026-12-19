@@ -1,0 +1,29 @@
+Problem Link:
+https://codeforces.com/problemset/problem/1731/B
+
+Solution:
+#include <bits/stdc++.h>
+using namespace std;
+
+const long long m = 1e9 + 7;
+
+int main()
+{
+    int t;
+    cin >> t;
+
+    while(t--)
+    {
+        long long n;
+        cin >> n;
+
+        long long ans = 337;
+        ans = (ans * n) % m;
+        ans = (ans * (n + 1)) % m;
+        ans = (ans * (4 * n - 1)) % m;
+
+        cout << ans << "\n";
+    }
+
+    return 0;
+}
