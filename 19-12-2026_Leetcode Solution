@@ -1,0 +1,27 @@
+Problem Link:
+https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/?envType=daily-question&envId=2026-12-19
+
+Solution:
+class Solution {
+public:
+    bool isPrefixString(string s, vector<string>& words) {
+        string t = "";
+
+        for(string word : words)
+        {
+            t += word;
+
+            if(t == s)
+            {
+                return true;
+            }
+
+            if(t.size() >= s.size())
+            {
+                return false;
+            }
+        }
+
+        return false;
+    }
+};
