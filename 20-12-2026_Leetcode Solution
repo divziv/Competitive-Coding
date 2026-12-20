@@ -1,0 +1,50 @@
+Problem Link:
+https://leetcode.com/problems/sum-of-subarray-ranges/?envType=daily-question&envId=2026-12-20
+
+Solution:
+class Solution {
+public:
+    long long subArrayRanges(vector<int>& nums) {
+        int n = nums.size();
+        long long s = 0;
+        vector<int> v;
+
+        for(int i = 0; i <= n; i++)
+        {
+            while(!v.empty() && (i == n || nums[v.back()] >= nums[i]))
+            {
+                int mid = v.back();
+                v.pop_back();
+
+                int l = v.empty() ? -1 : v.back();
+                int r = i;
+
+                long long c = 1LL * (mid - l) * (r - mid);
+                s -= c * nums[mid];
+            }
+
+            v.push_back(i);
+        }
+
+        v.clear();
+
+        for(int i = 0; i <= n; i++)
+        {
+            while(!v.empty() && (i == n || nums[v.back()] <= nums[i]))
+            {
+                int mid = v.back();
+                v.pop_back();
+
+                int l = v.empty() ? -1 : v.back();
+                int r = i;
+
+                long long c = 1LL * (mid - l) * (r - mid);
+                s += c * nums[mid];
+            }
+
+            v.push_back(i);
+        }
+
+        return s;
+    }
+};
