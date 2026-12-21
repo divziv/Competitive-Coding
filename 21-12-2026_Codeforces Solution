@@ -1,0 +1,59 @@
+Problem Link:
+https://codeforces.com/problemset/problem/1920/A
+
+Solution:
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int t;
+    cin >> t;
+
+    while(t--) {
+        int n;
+        cin >> n;
+
+        long long l = 1, h = 1e9;
+        vector<long long> v;
+
+        for(int i = 0; i < n; i++)
+        {
+            int a;
+            long long x;
+            cin >> a >> x;
+
+            if(a == 1)
+            {
+                l = max(l, x);
+            }
+            else if(a == 2)
+            {
+                h = min(h, x);
+            }
+            else
+            {
+                v.push_back(x);
+            }
+        }
+
+        if(l > h)
+        {
+            cout << 0 << '\n';
+            continue;
+        }
+
+        long long s = h - l + 1;
+
+        for(long long x : v)
+        {
+            if(x >= l && x <= h)
+            {
+                s--;
+            }
+        }
+
+        cout << s << '\n';
+    }
+
+    return 0;
+}
