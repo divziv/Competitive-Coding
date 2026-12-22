@@ -1,0 +1,31 @@
+Problem Link:
+https://codeforces.com/problemset/problem/1335/D
+
+Solution:
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int t;
+    cin >> t;
+
+    while(t--) {
+        for (int i = 0; i < 9; ++i)
+        {
+            string r;
+            cin >> r;
+
+            for(int j = 0; j < 9; ++j)
+            {
+                if(r[j] == '1')
+                {
+                    r[j] = '2';
+                }
+            }
+
+            cout << r << '\n';
+        }
+    }
+
+    return 0;
+}
