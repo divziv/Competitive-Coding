@@ -1,0 +1,35 @@
+Problem Link:
+https://codeforces.com/problemset/problem/2025/A
+
+Solution:
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int q;
+    cin >> q;
+
+    while(q--) {
+        string s, t;
+        cin >> s >> t;
+
+        int lcp = 0;
+        int limit = min(s.size(), t.size());
+
+        while(lcp < limit && s[lcp] == t[lcp]) 
+        {
+            lcp++;
+        }
+
+        int total = s.size() + t.size();
+
+        if(lcp > 0) 
+        {
+            total -= (lcp - 1);
+        }
+
+        cout << total << "\n";
+    }
+
+    return 0;
+}
