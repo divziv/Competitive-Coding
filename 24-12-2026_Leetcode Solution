@@ -1,0 +1,10 @@
+Problem Link:
+https://leetcode.com/problems/bulb-switcher/?envType=daily-question&envId=2026-12-24
+
+Solution:
+class Solution {
+public:
+    int bulbSwitch(int n) {
+        return sqrt(n);
+    }
+};
