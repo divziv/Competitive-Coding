@@ -1,0 +1,33 @@
+Problem Link:
+https://codeforces.com/problemset/problem/1285/C
+
+Solution:
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    long long x;
+    if(cin >> x) 
+    {
+        long long a = 1, b = x;
+
+        for(long long i = 1; i * i <= x; ++i) 
+        {
+            if(x % i == 0) 
+            {
+                long long c = i;
+                long long d = x / i;
+
+                if(gcd(c, d) == 1) 
+                {
+                    a = c;
+                    b = d;
+                }
+            }
+        }
+
+        cout << a << " " << b << "\n";
+    }
+
+    return 0;
+}
