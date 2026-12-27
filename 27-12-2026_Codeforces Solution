@@ -1,0 +1,27 @@
+Problem Link:
+https://codeforces.com/problemset/problem/1832/A
+
+Solution:
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int t;
+    cin >> t;
+    
+    while(t--) {
+        string s;
+        cin >> s;
+        set<char> distinct(s.begin(), s.begin() + s.size() / 2);
+        
+        if(distinct.size() >= 2) 
+        {
+            cout << "YES\n";
+        } 
+        else 
+        {
+            cout << "NO\n";
+        }
+    }
+    return 0;
+}
