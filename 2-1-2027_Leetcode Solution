@@ -1,0 +1,28 @@
+Problem Link:
+https://leetcode.com/problems/second-largest-digit-in-a-string/?envType=daily-question&envId=2027-01-02
+
+Solution:
+class Solution {
+public:
+    int secondHighest(string s) {
+        int m = -1;
+        set<int> st;
+
+        for(char c : s)
+        {
+            if(isdigit(c))
+            {
+                st.insert(c-'0');
+            }
+        }
+
+        if (st.size() >= 2)
+        {
+            auto it = st.rbegin();
+            it++;
+            m = *it;
+        }
+        
+        return m;
+    }
+};
